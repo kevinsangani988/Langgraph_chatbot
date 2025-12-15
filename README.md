@@ -88,15 +88,12 @@ streamlit run frontend.py
 
 You can create a new thread entirely in the backend:
 
-```python
-from backend import agent, random_id
+```pythond
 from langchain_core.messages import HumanMessage
 
-# Generate a new thread ID
-thread_id = random_id()
 
 # Configure LangGraph to use this thread
-CONFIG = {'configurable': {'thread_id': thread_id}}
+CONFIG = {'configurable': {'thread_id': 'thread_1'}}
 
 # Send initial message
 initial_message = HumanMessage(content="Hello, new thread!")
@@ -105,8 +102,6 @@ response = agent.invoke({"messages": [initial_message]}, config=CONFIG)
 # Access AI response
 print(response['messages'][0].content)
 ```
-
-- LangGraph automatically creates state for new threads
 - Each thread is independent and persists in SQLite
 
 ---
